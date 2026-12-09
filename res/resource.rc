@@ -1,0 +1,24 @@
+#include <windows.h>
+#include <commctrl.h>
+
+101 ICON "res/app.ico"
+1 24 "res/app.manifest"
+
+// Resource Dialog Template for Add/Edit DNS Entry
+200 DIALOGEX 0, 0, 230, 110
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "DNS Entry"
+FONT 9, "Segoe UI", 400, 0, 0x0
+BEGIN
+    LTEXT           "Name:", 210, 15, 15, 55, 12
+    EDITTEXT        301, 75, 13, 140, 14, ES_AUTOHSCROLL
+
+    LTEXT           "Primary DNS:", 211, 15, 35, 55, 12
+    EDITTEXT        302, 75, 33, 140, 14, ES_AUTOHSCROLL
+
+    LTEXT           "Secondary DNS:", 212, 15, 55, 55, 12
+    EDITTEXT        303, 75, 53, 140, 14, ES_AUTOHSCROLL
+
+    DEFPUSHBUTTON   "OK", IDOK, 105, 82, 50, 16
+    PUSHBUTTON      "Cancel", IDCANCEL, 165, 82, 50, 16
+END
