@@ -2,8 +2,10 @@
 #include <commctrl.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include "about.h"
 #include "config.h"
 #include "dns_engine.h"
+#include "resource.h"
 #include "tray.h"
 
 // UI Control IDs
@@ -18,10 +20,12 @@
 #define IDC_STATIC_STATUS 109
 
 // Dialog Control IDs
-#define IDD_ENTRY_DIALOG  200
 #define IDC_EDIT_NAME     301
 #define IDC_EDIT_PRIMARY  302
 #define IDC_EDIT_SEC      303
+
+// System menu command IDs
+#define IDM_ABOUT         0x9000
 
 // Global variables
 
@@ -244,6 +248,12 @@ static LRESULT CALLBACK MainWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM l
                 SendMessage(hWnd, WM_SETICON, ICON_SMALL, (LPARAM)hIcon);
             }
 
+            HMENU hSystemMenu = GetSystemMenu(hWnd, FALSE);
+            if (hSystemMenu) {
+                AppendMenuA(hSystemMenu, MF_SEPARATOR, 0, NULL);
+                AppendMenuA(hSystemMenu, MF_STRING, IDM_ABOUT, "About DNS Changer...");
+            }
+
             HFONT hFont = (HFONT)GetStockObject(DEFAULT_GUI_FONT);
 
 
@@ -346,6 +356,11 @@ static LRESULT CALLBACK MainWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM l
             } else if (id == ID_TRAY_OPEN) {
                 ShowWindow(hWnd, SW_RESTORE);
                 SetForegroundWindow(hWnd);
+            } else if (id == ID_TRAY_ABOUT) {
+                about_show(hWnd, g_hInstance);
+                if (!IsWindowVisible(hWnd)) {
+                    trim_working_set();
+                }
             } else if (id == ID_TRAY_EXIT) {
                 tray_remove();
                 DestroyWindow(hWnd);
@@ -388,7 +403,12 @@ static LRESULT CALLBACK MainWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM l
         }
 
         case WM_SYSCOMMAND: {
-            if (wParam == SC_MINIMIZE) {
+            UINT command = (UINT)wParam & 0xFFF0;
+            if (command == IDM_ABOUT) {
+                about_show(hWnd, g_hInstance);
+                return 0;
+            }
+            if (command == SC_MINIMIZE) {
                 ShowWindow(hWnd, SW_HIDE);
                 trim_working_set();
                 return 0;

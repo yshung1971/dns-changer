@@ -70,6 +70,7 @@ void tray_show_menu(HWND hWnd) {
 
     AppendMenuA(hMenu, MF_SEPARATOR, 0, NULL);
     AppendMenuA(hMenu, MF_STRING, ID_TRAY_OPEN, "Open Window (&Open)");
+    AppendMenuA(hMenu, MF_STRING, ID_TRAY_ABOUT, "About DNS Changer...");
     AppendMenuA(hMenu, MF_STRING, ID_TRAY_EXIT, "Exit (&Exit)");
 
     // Bring window to foreground to ensure menu dismisses properly

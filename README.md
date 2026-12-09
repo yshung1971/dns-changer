@@ -8,7 +8,8 @@
 
 - **極小檔案體積**：目前建置的執行檔約 **40 KB**。不使用 Electron、.NET 或 WebView2，以純 C 搭配 Win32 原生 API 開發。
 - **背景常駐系統匣 (System Tray)**：點擊視窗右上角關閉（`X`）或縮小按鈕時，自動隱藏並常駐於 Windows 工作列右下角圖示區。
-- **系統匣快速選單**：右鍵點擊工作列圖示可直接快速切換 DNS 清單、一鍵還原 DHCP、或退出程式。
+- **About 對話框**：點擊視窗左上角圖示開啟 system menu，可查看 app icon、名稱、版本與建置日期。
+- **系統匣快速選單**：右鍵點擊工作列圖示可直接快速切換 DNS 清單、一鍵還原 DHCP、查看 About 或退出程式。
 - **完整的 DNS CRUD**：
   - 每個項目包含：**名稱 (Name)**、**主要 DNS (Primary DNS)**、**次要 DNS (Secondary DNS，選填)**。
   - 支援新增 (Add)、編輯 (Edit)、刪除 (Delete)。

@@ -1,0 +1,12 @@
+#ifndef DNS_CHANGER_VERSION_H
+#define DNS_CHANGER_VERSION_H
+
+#ifndef DNS_CHANGER_VERSION
+#define DNS_CHANGER_VERSION "1.0.1"
+#endif
+
+#ifndef DNS_CHANGER_BUILD_DATE
+#define DNS_CHANGER_BUILD_DATE "development build"
+#endif
+
+#endif // DNS_CHANGER_VERSION_H

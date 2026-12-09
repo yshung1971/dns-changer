@@ -1,11 +1,12 @@
 #include <windows.h>
 #include <commctrl.h>
+#include "../src/resource.h"
 
-101 ICON "res/app.ico"
+IDI_APP_ICON ICON "res/app.ico"
 1 24 "res/app.manifest"
 
 // Resource Dialog Template for Add/Edit DNS Entry
-200 DIALOGEX 0, 0, 230, 110
+IDD_ENTRY_DIALOG DIALOGEX 0, 0, 230, 110
 STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "DNS Entry"
 FONT 9, "Segoe UI", 400, 0, 0x0
@@ -21,4 +22,24 @@ BEGIN
 
     DEFPUSHBUTTON   "OK", IDOK, 105, 82, 50, 16
     PUSHBUTTON      "Cancel", IDCANCEL, 165, 82, 50, 16
+END
+
+// About dialog
+IDD_ABOUT_DIALOG DIALOGEX 0, 0, 280, 126
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About DNS Changer"
+FONT 9, "Segoe UI", 400, 0, 0x0
+BEGIN
+    ICON            IDI_APP_ICON, IDC_ABOUT_ICON, 14, 12, 32, 32
+    LTEXT           "DNS Changer", IDC_ABOUT_NAME, 56, 10, 210, 12
+    LTEXT           "Version", IDC_ABOUT_VERSION, 56, 27, 210, 10
+    LTEXT           "Build date", IDC_ABOUT_BUILD_DATE, 56, 40, 210, 10
+    LTEXT           "A tiny native DNS switcher for Windows.", IDC_ABOUT_DESCRIPTION, 14, 58, 252, 10
+
+    CONTROL         "", IDC_ABOUT_SEPARATOR, "Static", SS_ETCHEDHORZ, 14, 74, 252, 1
+
+    LTEXT           "Vibe Coder: Allen Hung", IDC_ABOUT_VIBE_CODER, 14, 82, 116, 10
+    LTEXT           """Tools suck, so I ViCo!""", IDC_ABOUT_VIBE_QUOTE, 138, 82, 128, 10
+
+    DEFPUSHBUTTON   "OK", IDOK, 224, 100, 42, 16
 END

@@ -11,8 +11,10 @@ local network adapters.
   uses plain C and native Win32 APIs without Electron, .NET, or WebView2.
 - **System tray support**: Closing or minimizing the window hides it in the
   Windows notification area.
+- **About dialog**: Open the window's top-left system menu to view the app
+  icon, name, version, and build date.
 - **Tray quick menu**: Right-click the tray icon to switch DNS profiles,
-  restore DHCP-assigned DNS, or exit the application.
+  restore DHCP-assigned DNS, open About, or exit the application.
 - **DNS profile management**: Add, edit, and delete profiles containing a
   name, primary DNS server, and optional secondary DNS server.
 - **Quick apply**: Select a profile and click **Apply DNS**, or double-click a
