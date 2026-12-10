@@ -1,0 +1,52 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Zig 0.14.0
+        run: |
+          set -euxo pipefail
+          curl -LO https://ziglang.org/download/0.14.0/zig-linux-x86_64-0.14.0.tar.xz
+          tar -xf zig-linux-x86_64-0.14.0.tar.xz
+          echo "$PWD/zig-linux-x86_64-0.14.0" >> "$GITHUB_PATH"
+
+      - name: Build Windows executable
+        env:
+          TZ: Asia/Taipei
+        run: |
+          set -euxo pipefail
+          zig version
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Verify executable
+        run: |
+          set -euxo pipefail
+          file dns-changer.exe
+          sha256sum dns-changer.exe
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dns-changer-windows-x64
+          path: |
+            dns-changer.exe
+            dns_changer.ini
+          if-no-files-found: error
+          retention-days: 14
